@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>차설식 헤드 작성기</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎬 차설식 헤드 작성기</h1>
+      <p class="subtitle">'차트보는 서울대생' 스타일의 후킹 헤드를 만들어 드립니다</p>
+    </header>
+
+    <main>
+      <!-- 생성 패널 -->
+      <section id="generate-section" class="card">
+        <p>바디 내용을 입력하면 후킹되는 헤드를 생성합니다.</p>
+
+        <div class="input-group">
+          <label for="content-input">바디 내용 <span class="required">*</span></label>
+          <textarea
+            id="content-input"
+            rows="8"
+            placeholder="바디 내용을 입력하세요."
+            autocomplete="off"
+          ></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="style-note">추가 스타일 요청 <span class="optional">(선택)</span></label>
+          <input
+            type="text"
+            id="style-note"
+            placeholder="예: 좀 더 긴박한 느낌으로, 질문형으로 시작 등"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="btn-row">
+          <button id="generate-btn" class="btn btn-primary">
+            <span class="btn-text">헤드 생성하기</span>
+            <span class="btn-loading" hidden>생성 중...</span>
+          </button>
+          <button id="regenerate-btn" class="btn btn-outline" hidden>
+            다시 생성하기
+          </button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section id="result-section" class="card" hidden>
+        <div class="result-header">
+          <h2 style="font-weight:400;">생성된 헤드</h2>
+          <button id="copy-btn" class="btn btn-small" title="복사하기">📋 복사</button>
+        </div>
+        <div id="result-text" class="result-box"></div>
+        <p class="hint">마음에 들지 않으면 '다시 생성하기'를 눌러보세요. 매번 다른 결과가 나옵니다.</p>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="/static/script.js?v=2"></script>
+</body>
+</html>
